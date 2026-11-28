@@ -94,7 +94,7 @@ export default function AddProperty({ navigate }) {
         subtitle="Create a new property to start adding units."
       />
 
-      <GlassCard className="p-5">
+      <GlassCard className="p-6">
         <form
           onSubmit={handleSubmit}
           className="space-y-4"
@@ -147,10 +147,8 @@ export default function AddProperty({ navigate }) {
 
           {/* Error message */}
           {error && (
-            <div className="p-3 rounded-lg bg-neutral-500/10 border border-neutral-500/20">
-              <p className="text-sm text-neutral-400">
-                {error}
-              </p>
+            <div className="p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-sm text-rose-700">
+              {error}
             </div>
           )}
 

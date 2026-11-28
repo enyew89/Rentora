@@ -159,7 +159,7 @@ export default function EditUnit({ navigate, params }) {
     Number(form.rentAmount) > 0;
 
   if (loadingUnit) {
-    return <div className="text-base text-white/60">Loading unit...</div>;
+    return <div className="text-sm text-slate-500">Loading unit...</div>;
   }
 
   return (
@@ -183,12 +183,12 @@ export default function EditUnit({ navigate, params }) {
       />
 
       {error && (
-        <div className="mb-4 p-3 rounded-lg border border-neutral-500/20 bg-neutral-500/10 text-sm text-neutral-400">
+        <div className="mb-4 p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-sm text-rose-700">
           {error}
         </div>
       )}
 
-      <GlassCard className="p-5">
+      <GlassCard className="p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Unit number and floor */}
           <div className="grid grid-cols-2 gap-4">

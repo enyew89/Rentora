@@ -139,7 +139,7 @@ export default function AcceptInvite() {
       <div style={styles.card}>
         {/* Logo */}
         <div style={styles.logo}>
-          Rentora<span style={{ color: "#60a5fa" }}>.</span>
+          Rentora<span style={{ color: "#4f46e5" }}>.</span>
         </div>
 
         {/* ── Validating ── */}
@@ -150,12 +150,12 @@ export default function AcceptInvite() {
         {/* ── Error ── */}
         {step === STEPS.ERROR && (
           <div style={{ textAlign: "center" }}>
-            <div style={{ ...styles.iconBox, background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)" }}>
+            <div style={{ ...styles.iconBox, background: "#fef2f2", border: "1px solid #fecaca", color: "#ef4444" }}>
               ⚠️
             </div>
             <p style={styles.heading}>Invitation invalid</p>
-            <p style={{ ...styles.muted, color: "#f87171" }}>{errorMsg}</p>
-            <p style={{ ...styles.muted, marginTop: 16, fontSize: 12, opacity: 0.5 }}>
+            <p style={{ ...styles.muted, color: "#dc2626" }}>{errorMsg}</p>
+            <p style={{ ...styles.muted, marginTop: 16, fontSize: 12, opacity: 0.7 }}>
               Ask your landlord to send a new invitation link.
             </p>
           </div>
@@ -169,7 +169,7 @@ export default function AcceptInvite() {
               <p style={{ ...styles.muted, fontSize: 12, marginBottom: 4 }}>
                 You've been invited to
               </p>
-              <p style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
+              <p style={{ fontSize: 15, fontWeight: 600, margin: 0, color: "#0f172a" }}>
                 {invitation.property?.name} — Unit {invitation.unit?.unitNumber}
               </p>
               <p style={{ ...styles.muted, fontSize: 12, marginTop: 2 }}>
@@ -271,7 +271,7 @@ export default function AcceptInvite() {
         {/* ── Success fallback (if auto-login failed) ── */}
         {step === STEPS.SUCCESS && (
           <div style={{ textAlign: "center" }}>
-            <div style={{ ...styles.iconBox, background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.2)" }}>
+            <div style={{ ...styles.iconBox, background: "#ecfdf5", border: "1px solid #a7f3d0", color: "#059669" }}>
               ✓
             </div>
             <p style={styles.heading}>You're all set!</p>
@@ -306,10 +306,10 @@ function Field({ label, id, type = "text", placeholder, value, onChange, readOnl
           ...(readOnly ? styles.inputReadOnly : {}),
         }}
         onFocus={(e) => {
-          if (!readOnly) e.target.style.borderColor = "rgba(96,165,250,0.5)";
+          if (!readOnly) e.target.style.borderColor = "#4f46e5";
         }}
         onBlur={(e) => {
-          e.target.style.borderColor = "rgba(255,255,255,0.08)";
+          e.target.style.borderColor = "#e2e8f0";
         }}
       />
     </div>
@@ -320,14 +320,14 @@ function Field({ label, id, type = "text", placeholder, value, onChange, readOnl
 const styles = {
   page: {
     minHeight: "100vh",
-    background: "#0a0a0f",
+    background: "#f8fafc",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
     padding: "24px 16px",
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-    color: "#fff",
+    color: "#0f172a",
   },
   orb: {
     position: "fixed",
@@ -336,7 +336,7 @@ const styles = {
     transform: "translateX(-50%)",
     width: 700,
     height: 500,
-    background: "rgba(59,130,246,0.06)",
+    background: "rgba(99, 102, 241, 0.05)",
     borderRadius: "50%",
     filter: "blur(120px)",
     pointerEvents: "none",
@@ -344,68 +344,70 @@ const styles = {
   card: {
     width: "100%",
     maxWidth: 420,
-    background: "rgba(255,255,255,0.04)",
-    border: "1px solid rgba(255,255,255,0.08)",
+    background: "#ffffff",
+    border: "1px solid #e2e8f0",
     borderRadius: 20,
-    backdropFilter: "blur(20px)",
+    boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03)",
     padding: 32,
     position: "relative",
   },
   logo: {
     marginBottom: 28,
-    fontSize: 18,
-    fontWeight: 600,
+    fontSize: 20,
+    fontWeight: 700,
+    color: "#0f172a",
   },
   heading: {
     fontSize: 18,
-    fontWeight: 600,
+    fontWeight: 700,
     marginBottom: 6,
     marginTop: 0,
+    color: "#0f172a",
   },
   muted: {
     fontSize: 13,
-    color: "rgba(255,255,255,0.4)",
+    color: "#64748b",
     lineHeight: 1.6,
     margin: 0,
   },
   banner: {
-    background: "rgba(59,130,246,0.08)",
-    border: "1px solid rgba(59,130,246,0.15)",
+    background: "#f8fafc",
+    border: "1px solid #e2e8f0",
     borderRadius: 12,
     padding: "12px 16px",
     marginBottom: 24,
   },
   errorBox: {
-    background: "rgba(239,68,68,0.08)",
-    border: "1px solid rgba(239,68,68,0.2)",
+    background: "#fef2f2",
+    border: "1px solid #fecaca",
     borderRadius: 10,
     padding: "10px 14px",
     marginBottom: 16,
     fontSize: 13,
-    color: "#f87171",
+    color: "#b91c1c",
   },
   label: {
     display: "block",
     fontSize: 12,
-    color: "rgba(255,255,255,0.5)",
+    color: "#475569",
     marginBottom: 6,
-    fontWeight: 500,
+    fontWeight: 600,
   },
   input: {
     width: "100%",
     padding: "10px 14px",
     borderRadius: 10,
-    background: "rgba(255,255,255,0.05)",
-    border: "1px solid rgba(255,255,255,0.08)",
-    color: "#fff",
+    background: "#ffffff",
+    border: "1px solid #e2e8f0",
+    color: "#0f172a",
     fontSize: 14,
     outline: "none",
     boxSizing: "border-box",
     transition: "border-color 0.15s",
   },
   inputReadOnly: {
-    background: "rgba(255,255,255,0.03)",
-    color: "rgba(255,255,255,0.35)",
+    background: "#f8fafc",
+    color: "#94a3b8",
     cursor: "not-allowed",
   },
   btn: {
@@ -413,7 +415,7 @@ const styles = {
     width: "100%",
     padding: "12px 0",
     borderRadius: 12,
-    background: "rgba(59,130,246,0.85)",
+    background: "#0f172a",
     border: "none",
     color: "#fff",
     fontSize: 14,
@@ -421,7 +423,7 @@ const styles = {
     textAlign: "center",
     textDecoration: "none",
     cursor: "pointer",
-    transition: "opacity 0.2s",
+    transition: "background 0.2s",
     boxSizing: "border-box",
   },
   iconBox: {

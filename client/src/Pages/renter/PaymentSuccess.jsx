@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { GlassCard, PageHeader } from "../../components/ui";
+import { CheckCircle2, Clock, AlertCircle } from "lucide-react";
+import { GlassCard, PageHeader, PrimaryButton } from "../../components/ui";
 
 export default function PaymentSuccess({ navigate }) {
   const [searchParams] = useSearchParams();
-  // Use the navigate prop from RenterLayout (internal routing), not React Router
-  const [status, setStatus] = useState("checking"); // "checking" | "paid" | "pending" | "error"
+  const [status, setStatus] = useState("checking");
 
   const tx_ref = searchParams.get("trx_ref") || searchParams.get("tx_ref");
 
@@ -32,54 +32,64 @@ export default function PaymentSuccess({ navigate }) {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-transparent p-4">
-      <div className="w-full max-w-md space-y-5">
+      <div className="w-full max-w-md space-y-6">
         <PageHeader title="Payment" subtitle="Verifying your payment…" />
 
-        <GlassCard className="p-8 text-center space-y-4">
+        <GlassCard className="p-8 text-center space-y-5">
           {status === "checking" && (
-            <>
-              <div className="text-4xl">⏳</div>
-              <p className="text-white/60 text-sm">Confirming with Chapa…</p>
-            </>
+            <div className="space-y-3">
+              <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mx-auto">
+                <Clock size={28} className="animate-pulse" />
+              </div>
+              <p className="text-slate-500 text-sm">Confirming with Chapa…</p>
+            </div>
           )}
 
           {status === "paid" && (
-            <>
-              <div className="text-4xl">✅</div>
-              <p className="text-white font-semibold text-lg">Payment Confirmed</p>
-              <p className="text-white/40 text-sm">
+            <div className="space-y-2">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto mb-3">
+                <CheckCircle2 size={30} />
+              </div>
+              <p className="text-slate-900 font-bold text-xl">Payment Confirmed</p>
+              <p className="text-slate-500 text-xs leading-relaxed max-w-xs mx-auto">
                 Your rent payment has been received successfully.
               </p>
-            </>
+            </div>
           )}
 
           {status === "pending" && (
-            <>
-              <div className="text-4xl">⏳</div>
-              <p className="text-white font-semibold text-lg">Payment Pending</p>
-              <p className="text-white/40 text-sm">
+            <div className="space-y-2">
+              <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mx-auto mb-3">
+                <Clock size={30} />
+              </div>
+              <p className="text-slate-900 font-bold text-xl">Payment Pending</p>
+              <p className="text-slate-500 text-xs leading-relaxed max-w-xs mx-auto">
                 We haven't received confirmation yet. This can take a few minutes.
                 Check your payments page shortly.
               </p>
-            </>
+            </div>
           )}
 
           {status === "error" && (
-            <>
-              <div className="text-4xl">❌</div>
-              <p className="text-white font-semibold text-lg">Something went wrong</p>
-              <p className="text-white/40 text-sm">
+            <div className="space-y-2">
+              <div className="w-14 h-14 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 mx-auto mb-3">
+                <AlertCircle size={30} />
+              </div>
+              <p className="text-slate-900 font-bold text-xl">Something went wrong</p>
+              <p className="text-slate-500 text-xs leading-relaxed max-w-xs mx-auto">
                 We couldn't verify your payment. Please check your payments page.
               </p>
-            </>
+            </div>
           )}
 
-          <button
-            onClick={() => navigate("payments")}
-            className="mt-2 w-full py-2.5 rounded-xl bg-white hover:bg-neutral-400 text-sm font-semibold text-black transition-all"
-          >
-            Go to My Payments
-          </button>
+          <div className="pt-2">
+            <PrimaryButton
+              onClick={() => navigate ? navigate("payments") : (window.location.href = "/renter/dashboard/payments")}
+              className="w-full py-3"
+            >
+              Go to My Payments
+            </PrimaryButton>
+          </div>
         </GlassCard>
       </div>
     </div>

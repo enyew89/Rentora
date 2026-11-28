@@ -7,9 +7,11 @@ const Unit = require("../models/Unit.js");
 exports.getLeases = async (req, res) => {
   try {
     const properties = await Property.find({ landlord: req.user._id }).select("_id").lean();
+    if (properties.length === 0) return res.json([]);
     const propertyIds = properties.map((p) => p._id);
 
     const units = await Unit.find({ property: { $in: propertyIds } }).select("_id").lean();
+    if (units.length === 0) return res.json([]);
     const unitIds = units.map((u) => u._id);
 
     const leases = await Lease.find({ unit: { $in: unitIds } })

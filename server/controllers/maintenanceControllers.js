@@ -9,14 +9,17 @@ const Lease = require("../models/Lease.js");
 exports.getMaintenanceRequests = async (req, res) => {
   try {
     const properties = await Property.find({ landlord: req.user._id }).select("_id").lean();
+    if (properties.length === 0) return res.json([]);
     const propertyIds = properties.map((p) => p._id);
 
     const units = await Unit.find({ property: { $in: propertyIds } }).select("_id").lean();
+    if (units.length === 0) return res.json([]);
     const unitIds = units.map((u) => u._id);
 
     const requests = await MaintenanceRequest.find({ unit: { $in: unitIds } })
       .populate("renter", "firstName lastName username phoneNumber")
       .populate({ path: "unit", populate: { path: "property" } })
+      .sort({ createdAt: -1 })
       .lean();
 
     res.json(requests);

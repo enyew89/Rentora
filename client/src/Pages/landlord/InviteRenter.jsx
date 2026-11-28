@@ -11,9 +11,9 @@ import {
 
 function InfoRow({ label, value }) {
   return (
-    <div className="flex justify-between items-center py-2.5 border-b border-white/5 last:border-0">
-      <span className="text-base text-white/60">{label}</span>
-      <span className="text-base text-white font-medium">{value}</span>
+    <div className="flex justify-between items-center py-2.5 border-b border-slate-100 last:border-0">
+      <span className="text-sm text-slate-500">{label}</span>
+      <span className="text-sm text-slate-900 font-medium">{value}</span>
     </div>
   );
 }
@@ -223,7 +223,7 @@ export default function InviteRenter({ navigate, params }) {
 
   if (loading) {
     return (
-      <div className="text-base text-white/60">
+      <div className="text-sm text-slate-500">
         Loading...
       </div>
     );
@@ -231,7 +231,6 @@ export default function InviteRenter({ navigate, params }) {
 
   return (
     <div className="space-y-5 max-w-lg">
-
       {/* Back button */}
       <BackButton
         onClick={() =>
@@ -259,14 +258,14 @@ export default function InviteRenter({ navigate, params }) {
 
       {/* Error message */}
       {error && (
-        <div className="p-3 rounded-lg border border-neutral-500/20 bg-neutral-500/10 text-sm text-neutral-400">
+        <div className="p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-sm text-rose-700">
           {error}
         </div>
       )}
 
       {/* Unit summary */}
       {unit && (
-        <GlassCard className="p-4">
+        <GlassCard className="p-5">
           <InfoRow
             label="Unit"
             value={`Unit ${unit.unitNumber}${
@@ -291,7 +290,7 @@ export default function InviteRenter({ navigate, params }) {
           />
 
           <div className="flex justify-between items-center py-2.5">
-            <span className="text-base text-white/60">
+            <span className="text-sm text-slate-500">
               Status
             </span>
 
@@ -301,29 +300,24 @@ export default function InviteRenter({ navigate, params }) {
       )}
 
       {/* Invitation section */}
-      <GlassCard className="p-5">
-
+      <GlassCard className="p-6">
         {!inviteLink ? (
-
           /* No active invitation */
           <div className="space-y-5">
-
             <div className="flex flex-col items-center text-center py-2">
-
-              <div className="w-14 h-14 rounded-2xl bg-neutral-500/10 border border-neutral-500/20 flex items-center justify-center mb-4 text-2xl">
+              <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center mb-4 text-2xl">
                 🔗
               </div>
 
-              <p className="text-sm font-medium text-white mb-1">
+              <p className="text-base font-semibold text-slate-900 mb-1">
                 Invite a renter
               </p>
 
-              <p className="text-sm text-white/50 max-w-xs leading-relaxed">
+              <p className="text-xs text-slate-500 max-w-xs leading-relaxed">
                 Enter the renter's email address.
                 We'll create an invitation link that
                 you can share with them.
               </p>
-
             </div>
 
             {/* Renter email */}
@@ -351,32 +345,24 @@ export default function InviteRenter({ navigate, params }) {
                 ? "Generating..."
                 : "Generate invitation link"}
             </PrimaryButton>
-
           </div>
-
         ) : (
-
           /* Active invitation */
           <div className="space-y-4">
-
             <div className="flex items-center gap-2 mb-1">
-
-              <div className="w-2 h-2 rounded-full bg-neutral-400 animate-pulse" />
-
-              <p className="text-sm font-medium text-white">
+              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <p className="text-sm font-semibold text-slate-900">
                 Invitation active
               </p>
-
             </div>
 
             {/* Invited email */}
             {email && (
               <div>
-                <p className="text-sm text-white/50">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Invitation sent to
                 </p>
-
-                <p className="text-sm text-white mt-1">
+                <p className="text-sm text-slate-900 font-medium mt-1">
                   {email}
                 </p>
               </div>
@@ -384,7 +370,7 @@ export default function InviteRenter({ navigate, params }) {
 
             {/* Expiration */}
             {inviteExpiry && (
-              <p className="text-sm text-white/50">
+              <p className="text-xs text-slate-500">
                 Expires{" "}
                 {inviteExpiry.toLocaleDateString(
                   "en-US",
@@ -400,17 +386,14 @@ export default function InviteRenter({ navigate, params }) {
             )}
 
             {/* Link */}
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/8">
-
-              <p className="text-xs text-white/50 flex-1 truncate font-mono">
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <p className="text-xs text-slate-600 flex-1 truncate font-mono">
                 {inviteLink}
               </p>
-
             </div>
 
             {/* Actions */}
             <div className="flex gap-2">
-
               <PrimaryButton
                 onClick={handleCopy}
                 className="flex-1"
@@ -423,27 +406,23 @@ export default function InviteRenter({ navigate, params }) {
               <GhostButton
                 onClick={handleRevoke}
                 disabled={revoking}
-                className="text-neutral-400 border-neutral-500/20 hover:bg-white/[0.04]"
+                className="text-rose-600 border-rose-200 hover:bg-rose-50"
               >
                 {revoking
                   ? "Revoking..."
                   : "Revoke"}
               </GhostButton>
-
             </div>
 
-            <p className="text-sm text-white/50 text-center leading-relaxed">
+            <p className="text-xs text-slate-500 text-center leading-relaxed">
               This link is single-use. Once the
               renter accepts, it becomes inactive.
               Revoking it will invalidate it
               immediately.
             </p>
-
           </div>
         )}
-
       </GlassCard>
-
     </div>
   );
 }
