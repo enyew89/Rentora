@@ -22,17 +22,16 @@ function initials(p) {
 function DashboardSkeleton() {
   return (
     <div className="space-y-6 animate-pulse">
-      <div className="h-8 w-48 bg-white/10 rounded-lg" />
+      <div className="h-8 w-48 bg-slate-200 rounded-lg" />
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {[...Array(4)].map((_, i) => <div key={i} className="h-20 bg-white/5 rounded-xl" />)}
+        {[...Array(4)].map((_, i) => <div key={i} className="h-24 bg-slate-100 rounded-2xl border border-slate-200" />)}
       </div>
-      <div className="h-20 bg-white/5 rounded-xl" />
+      <div className="h-28 bg-slate-100 rounded-2xl border border-slate-200" />
       <div className="grid grid-cols-2 gap-3">
-        <div className="h-20 bg-white/5 rounded-xl" />
-        <div className="h-20 bg-white/5 rounded-xl" />
+        <div className="h-24 bg-slate-100 rounded-2xl border border-slate-200" />
+        <div className="h-24 bg-slate-100 rounded-2xl border border-slate-200" />
       </div>
-      <div className="h-40 bg-white/5 rounded-xl" />
-      <div className="h-40 bg-white/5 rounded-xl" />
+      <div className="h-48 bg-slate-100 rounded-2xl border border-slate-200" />
     </div>
   );
 }
@@ -67,7 +66,7 @@ export default function Dashboard({ navigate }) {
 
   if (loading) return <DashboardSkeleton />;
   if (error) return (
-    <div className="text-center py-20 text-neutral-400 text-sm">
+    <div className="text-center py-20 text-slate-500 text-sm">
       Failed to load dashboard: {error}
     </div>
   );
@@ -101,77 +100,77 @@ export default function Dashboard({ navigate }) {
   const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
   const stats = [
-    { label: "Properties",  value: String(properties.length), color: "text-blue-400" },
-    { label: "Total units", value: String(totalUnits), color: "text-white" },
-    { label: "Occupied",    value: String(occupied), sub: `of ${totalUnits} units`, color: "text-emerald-400" },
-    { label: "Vacant",      value: String(vacant),   sub: "available now",          color: "text-sky-400"  },
+    { label: "Properties",  value: String(properties.length), color: "text-slate-900" },
+    { label: "Total units", value: String(totalUnits), color: "text-slate-900" },
+    { label: "Occupied",    value: String(occupied), sub: `of ${totalUnits} units`, color: "text-emerald-600" },
+    { label: "Vacant",      value: String(vacant),   sub: "available now",          color: "text-sky-600"  },
   ];
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-medium text-white">{greeting} 👋</h1>
-        <p className="text-base text-white/60 mt-1">Here's an overview of your properties.</p>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">{greeting} 👋</h1>
+        <p className="text-sm text-slate-500 mt-1">Here's an overview of your properties.</p>
       </div>
 
       {/* Stat cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
         {stats.map((s) => <StatCard key={s.label} {...s} />)}
       </div>
 
       {/* Occupancy bar */}
-      <GlassCard className="p-4">
+      <GlassCard className="p-5">
         <div className="flex justify-between items-center mb-3">
-          <span className="text-base font-semibold text-white">Occupancy rate</span>
-          <span className="text-base text-white/60">{occupancyPct}%</span>
+          <span className="text-sm font-semibold text-slate-900">Occupancy rate</span>
+          <span className="text-sm font-bold text-slate-900">{occupancyPct}%</span>
         </div>
-        <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+        <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
           <div
-            className="h-full bg-blue-500 rounded-full transition-all duration-700"
+            className="h-full bg-slate-900 rounded-full transition-all duration-700"
             style={{ width: `${occupancyPct}%` }}
           />
         </div>
-        <div className="flex justify-between mt-2">
-          <span className="text-sm text-white/50">{occupied} occupied</span>
-          <span className="text-sm text-white/50">{vacant} vacant</span>
+        <div className="flex justify-between mt-2.5">
+          <span className="text-xs text-slate-500 font-medium">{occupied} occupied</span>
+          <span className="text-xs text-slate-500 font-medium">{vacant} vacant</span>
         </div>
       </GlassCard>
 
       {/* Finance cards */}
-      <div className="grid grid-cols-2 gap-3">
-        <GlassCard className="p-4 border-white/20">
-          <p className="text-sm text-white/50 mb-2">Rent collected</p>
-          <p className="text-xl font-medium text-neutral-300">
-            {collected.toLocaleString()} <span className="text-sm font-normal text-white/50">ETB</span>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <GlassCard className="p-5">
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Rent collected</p>
+          <p className="text-2xl font-bold text-slate-900 tracking-tight">
+            {collected.toLocaleString()} <span className="text-xs font-normal text-slate-500">ETB</span>
           </p>
         </GlassCard>
-        <GlassCard className="p-4 border-neutral-500/20">
-          <p className="text-sm text-white/50 mb-2">Pending rent</p>
-          <p className="text-xl font-medium text-neutral-400">
-            {pending.toLocaleString()} <span className="text-sm font-normal text-white/50">ETB</span>
+        <GlassCard className="p-5">
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Pending rent</p>
+          <p className="text-2xl font-bold text-amber-600 tracking-tight">
+            {pending.toLocaleString()} <span className="text-xs font-normal text-slate-500">ETB</span>
           </p>
         </GlassCard>
       </div>
 
       {/* Recent Payments */}
       <div>
-        <div className="flex items-center justify-between mb-2">
-          <p className="text-base font-semibold text-white">Recent payments</p>
+        <div className="flex items-center justify-between mb-3 px-1">
+          <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Recent payments</p>
           <button
             onClick={() => navigate("payments")}
-            className="text-sm text-neutral-300 hover:text-neutral-300 transition-colors"
+            className="text-xs text-indigo-600 hover:text-indigo-800 transition-colors font-semibold cursor-pointer"
           >
             View all →
           </button>
         </div>
 
         {recentPayments.length === 0 ? (
-          <GlassCard className="p-6 text-center text-base text-white/50">
+          <GlassCard className="p-8 text-center text-sm text-slate-500">
             No payments recorded yet.
           </GlassCard>
         ) : (
-          <GlassCard className="divide-y divide-white/5">
+          <GlassCard className="divide-y divide-slate-100 overflow-hidden">
             {recentPayments.map((p) => {
               const renterName = `${p.renter?.firstName ?? ""} ${p.renter?.lastName ?? ""}`.trim() || "—";
               const unitLabel  = p.lease?.unit?.unitNumber ? `Unit ${p.lease.unit.unitNumber}` : "—";
@@ -180,19 +179,19 @@ export default function Dashboard({ navigate }) {
                 year: "numeric",
               });
               return (
-                <div key={p._id} className="flex items-center justify-between px-4 py-3">
-                  <div className="flex items-center gap-3">
+                <div key={p._id} className="flex items-center justify-between px-5 py-4 hover:bg-slate-50/70 transition-colors">
+                  <div className="flex items-center gap-3.5">
                     <Avatar initials={initials(p)} size="sm" />
                     <div>
-                      <p className="text-sm font-medium text-white">{renterName}</p>
-                      <p className="text-sm text-white/50">{unitLabel} · {monthLabel}</p>
+                      <p className="text-sm font-semibold text-slate-900">{renterName}</p>
+                      <p className="text-xs text-slate-500">{unitLabel} · {monthLabel}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-medium text-neutral-300">
+                    <p className="text-sm font-bold text-emerald-600">
                       +{p.amount.toLocaleString()} ETB
                     </p>
-                    <p className="text-sm text-white/50">
+                    <p className="text-xs text-slate-400 mt-0.5">
                       {p.paymentDate
                         ? new Date(p.paymentDate).toLocaleDateString("en-US", {
                             month: "short", day: "numeric",
@@ -206,8 +205,6 @@ export default function Dashboard({ navigate }) {
           </GlassCard>
         )}
       </div>
-
-
     </div>
   );
 }

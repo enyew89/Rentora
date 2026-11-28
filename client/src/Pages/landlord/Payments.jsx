@@ -25,7 +25,6 @@ function renterUnit(p) {
 }
 
 function paymentLabel(p) {
-  // Use dueDate to label which month this payment belongs to
   const raw = p.dueDate ?? p.paymentDate ?? p.createdAt;
   if (!raw) return "—";
   return new Date(raw).toLocaleDateString("en-US", {
@@ -36,15 +35,15 @@ function paymentLabel(p) {
 
 function SkeletonRow() {
   return (
-    <div className="flex items-center justify-between px-4 py-3.5 animate-pulse">
-      <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-full bg-white/5" />
+    <div className="flex items-center justify-between px-5 py-4 animate-pulse">
+      <div className="flex items-center gap-3.5">
+        <div className="w-9 h-9 rounded-xl bg-slate-100" />
         <div>
-          <div className="h-3.5 bg-white/5 rounded w-28 mb-1.5" />
-          <div className="h-3 bg-white/5 rounded w-40" />
+          <div className="h-3.5 bg-slate-200 rounded w-28 mb-2" />
+          <div className="h-3 bg-slate-100 rounded w-40" />
         </div>
       </div>
-      <div className="h-3.5 bg-white/5 rounded w-20" />
+      <div className="h-4 bg-slate-100 rounded w-20" />
     </div>
   );
 }
@@ -90,33 +89,33 @@ export default function Payments() {
     .reduce((s, p) => s + p.amount, 0);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-white">Payments</h1>
-        <p className="text-base text-white/60 mt-1">All rent transactions across your properties.</p>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Payments</h1>
+        <p className="text-sm text-slate-500 mt-1">All rent transactions across your properties.</p>
       </div>
 
       {/* Summary cards */}
-      <div className="grid grid-cols-2 gap-3">
-        <GlassCard className="p-4 border-white/20">
-          <p className="text-sm text-white/50 mb-2">Collected this month</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <GlassCard className="p-5">
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Collected this month</p>
           {loading ? (
-            <div className="h-6 bg-white/5 rounded w-24 animate-pulse" />
+            <div className="h-8 bg-slate-100 rounded w-32 animate-pulse" />
           ) : (
-            <p className="text-xl font-medium text-neutral-300">
+            <p className="text-2xl font-bold text-slate-900 tracking-tight">
               {totalCollected.toLocaleString()}{" "}
-              <span className="text-sm font-normal text-white/50">ETB</span>
+              <span className="text-xs font-normal text-slate-500">ETB</span>
             </p>
           )}
         </GlassCard>
-        <GlassCard className="p-4 border-neutral-500/20">
-          <p className="text-sm text-white/50 mb-2">Pending</p>
+        <GlassCard className="p-5">
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Pending</p>
           {loading ? (
-            <div className="h-6 bg-white/5 rounded w-24 animate-pulse" />
+            <div className="h-8 bg-slate-100 rounded w-32 animate-pulse" />
           ) : (
-            <p className="text-xl font-medium text-neutral-400">
+            <p className="text-2xl font-bold text-amber-700 tracking-tight">
               {totalPending.toLocaleString()}{" "}
-              <span className="text-sm font-normal text-white/50">ETB</span>
+              <span className="text-xs font-normal text-slate-500">ETB</span>
             </p>
           )}
         </GlassCard>
@@ -124,45 +123,47 @@ export default function Payments() {
 
       {/* Transactions list */}
       <div>
-        <p className="text-base font-semibold text-white/80 mb-2">Transactions</p>
+        <p className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 px-1">Transactions</p>
 
         {error ? (
-          <GlassCard className="p-6 text-center border-neutral-500/20">
-            <p className="text-neutral-400 text-sm">Failed to load payments.</p>
+          <GlassCard className="p-8 text-center border-rose-200">
+            <p className="text-rose-600 text-sm">Failed to load payments.</p>
             <button
               onClick={() => window.location.reload()}
-              className="text-sm text-white/50 hover:text-white mt-2 transition-colors"
+              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 mt-2 transition-colors cursor-pointer"
             >
               Try again
             </button>
           </GlassCard>
         ) : loading ? (
-          <GlassCard className="divide-y divide-white/5 overflow-hidden">
+          <GlassCard className="divide-y divide-slate-100 overflow-hidden">
             {[...Array(4)].map((_, i) => <SkeletonRow key={i} />)}
           </GlassCard>
         ) : visiblePayments.length === 0 ? (
-          <GlassCard className="p-10 text-center">
-            <p className="text-2xl mb-3">💳</p>
-            <p className="text-sm font-medium text-white">No transactions yet</p>
-            <p className="text-sm text-white/50 mt-1">Rent payments will appear here.</p>
+          <GlassCard className="p-12 text-center">
+            <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-xl mx-auto mb-3 text-slate-600">
+              💳
+            </div>
+            <p className="text-base font-semibold text-slate-900 mb-1">No transactions yet</p>
+            <p className="text-xs text-slate-500">Rent payments will appear here.</p>
           </GlassCard>
         ) : (
-          <GlassCard className="divide-y divide-white/5 overflow-hidden">
+          <GlassCard className="divide-y divide-slate-100 overflow-hidden">
             {visiblePayments.map((p) => (
-              <div key={p._id} className="flex items-center justify-between px-4 py-3.5">
-                <div className="flex items-center gap-3">
+              <div key={p._id} className="flex items-center justify-between px-5 py-4 hover:bg-slate-50/70 transition-colors">
+                <div className="flex items-center gap-3.5">
                   <Avatar initials={initials(p)} size="sm" />
                   <div>
-                    <p className="text-sm font-medium text-white">{renterName(p)}</p>
-                    <p className="text-sm text-white/50">{renterUnit(p)}</p>
+                    <p className="text-sm font-semibold text-slate-900">{renterName(p)}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{renterUnit(p)}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="text-right">
-                    <p className={`text-sm font-medium ${p.status === "paid" ? "text-neutral-300" : "text-neutral-400"}`}>
+                    <p className={`text-sm font-bold ${p.status === "paid" ? "text-emerald-700" : "text-amber-700"}`}>
                       {p.status === "paid" ? "+" : ""}{p.amount.toLocaleString()} ETB
                     </p>
-                    <p className="text-sm text-white/50">{paymentLabel(p)}</p>
+                    <p className="text-xs text-slate-400 mt-0.5">{paymentLabel(p)}</p>
                   </div>
                   <Badge status={p.status} />
                 </div>

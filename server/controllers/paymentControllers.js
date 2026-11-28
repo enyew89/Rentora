@@ -10,12 +10,15 @@ const User = require("../models/User.js");
 exports.getPayments = async (req, res) => {
   try {
     const properties = await Property.find({ landlord: req.user._id }).select("_id").lean();
+    if (properties.length === 0) return res.json([]);
     const propertyIds = properties.map((p) => p._id);
 
     const units = await Unit.find({ property: { $in: propertyIds } }).select("_id").lean();
+    if (units.length === 0) return res.json([]);
     const unitIds = units.map((u) => u._id);
 
     const leases = await Lease.find({ unit: { $in: unitIds } }).select("_id").lean();
+    if (leases.length === 0) return res.json([]);
     const leaseIds = leases.map((l) => l._id);
 
     const payments = await Payment.find({ lease: { $in: leaseIds } })
@@ -24,6 +27,7 @@ exports.getPayments = async (req, res) => {
         path: "lease",
         populate: { path: "unit", populate: { path: "property" } },
       })
+      .sort({ createdAt: -1 })
       .lean();
 
     res.json(payments);
@@ -37,7 +41,8 @@ exports.getPayments = async (req, res) => {
 // ─────────────────────────────────────────────
 exports.getMyPayments = async (req, res) => {
   try {
-    const leases = await Lease.find({ renter: req.user._id }).select("_id");
+    const leases = await Lease.find({ renter: req.user._id }).select("_id").lean();
+    if (leases.length === 0) return res.json({ payments: [] });
     const leaseIds = leases.map((lease) => lease._id);
 
     const payments = await Payment.find({ lease: { $in: leaseIds } })

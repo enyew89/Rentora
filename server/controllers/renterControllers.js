@@ -8,10 +8,12 @@ exports.getRenters = async (req, res) => {
   try {
     // 1. Find all properties belonging to this landlord
     const properties = await Property.find({ landlord: req.user._id }).select("_id").lean();
+    if (properties.length === 0) return res.json([]);
     const propertyIds = properties.map((p) => p._id);
 
     // 2. Find all units under those properties
     const units = await Unit.find({ property: { $in: propertyIds } }).select("_id").lean();
+    if (units.length === 0) return res.json([]);
     const unitIds = units.map((u) => u._id);
 
     // 3. Find all active leases under those units
@@ -19,6 +21,8 @@ exports.getRenters = async (req, res) => {
       .populate("renter", "firstName lastName username phoneNumber")
       .populate({ path: "unit", populate: { path: "property", select: "name address" } })
       .lean();
+
+    if (leases.length === 0) return res.json([]);
 
     // 4. Batch-fetch latest payment for ALL leases at once (no N+1)
     const leaseIds = leases.map((l) => l._id);

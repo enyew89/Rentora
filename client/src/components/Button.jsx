@@ -5,11 +5,11 @@ export default function Button({
   disabled = false, 
   ...props 
 }) {
-  const baseClasses = 'w-full py-2.5 rounded-lg font-medium transition-all duration-200 flex items-center justify-center gap-2';
+  const baseClasses = 'w-full py-2.5 px-4 rounded-xl font-semibold text-sm transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer';
 
   const variants = {
-    primary: `${baseClasses} bg-gradient-to-r from-neutral-700 to-neutral-500 text-white hover:shadow-lg hover:shadow-white-500/20 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none disabled:hover:translate-y-0`,
-    secondary: `${baseClasses} bg-white text-gray-900 hover:shadow-lg hover:shadow-white/10 hover:-translate-y-0.5 font-semibold`,
+    primary: `${baseClasses} bg-slate-900 text-white hover:bg-slate-800 shadow-sm hover:shadow active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none`,
+    secondary: `${baseClasses} bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 shadow-2xs hover:border-slate-300 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed`,
   };
 
   return (

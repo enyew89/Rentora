@@ -1,15 +1,14 @@
 import { useEffect, useState, lazy, Suspense } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-
-import Home from "./Pages/Home";
-import About from "./Pages/About";
-import Contact from "./Pages/Contact";
-import Login from "./Pages/Login";
-import Register from "./Pages/Register";
-import Unauthorized from "./Pages/Unauthorized";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
 
-// Lazy-load heavy dashboard bundles — only loaded when the user navigates there
+// Code-split all pages to keep the initial bundle minimal and load routes on demand
+const Home = lazy(() => import("./Pages/Home"));
+const About = lazy(() => import("./Pages/About"));
+const Contact = lazy(() => import("./Pages/Contact"));
+const Login = lazy(() => import("./Pages/Login"));
+const Register = lazy(() => import("./Pages/Register"));
+const Unauthorized = lazy(() => import("./Pages/Unauthorized"));
 const Workspace = lazy(() => import("./Pages/Workspace"));
 const LandlordLayout = lazy(() => import("./Pages/landlord/LandlordLayout"));
 const CompleteProfile = lazy(() => import("./Pages/Completeprofile"));
@@ -19,7 +18,10 @@ const PaymentSuccess = lazy(() => import("./Pages/renter/PaymentSuccess"));
 function DashboardSpinner() {
   return (
     <div className="min-h-screen bg-transparent flex items-center justify-center">
-      <p className="text-sm text-white/50">Loading...</p>
+      <div className="flex flex-col items-center gap-3">
+        <div className="w-6 h-6 border-2 border-slate-300 border-t-slate-800 rounded-full animate-spin" />
+        <p className="text-xs text-slate-400 font-medium">Loading...</p>
+      </div>
     </div>
   );
 }
@@ -52,58 +54,58 @@ function App() {
   return (
     <BrowserRouter>
       <Suspense fallback={<DashboardSpinner />}>
-      <Routes>
-        {/* Public pages */}
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/login" element={<Login onAuthenticated={handleAuthenticated} />} />
-        <Route path="/register" element={<Register onAuthenticated={handleAuthenticated} />} />
-        <Route path="/unauthorized" element={<Unauthorized />} />
+        <Routes>
+          {/* Public pages */}
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login onAuthenticated={handleAuthenticated} />} />
+          <Route path="/register" element={<Register onAuthenticated={handleAuthenticated} />} />
+          <Route path="/unauthorized" element={<Unauthorized />} />
 
-        {/* Profile completion */}
-        <Route
-          path="/complete-profile"
-          element={
-            <ProtectedRoute user={user} authStatus={authStatus} redirectIfComplete>
-              <CompleteProfile onProfileComplete={handleAuthenticated} />
-            </ProtectedRoute>
-          }
-        />
+          {/* Profile completion */}
+          <Route
+            path="/complete-profile"
+            element={
+              <ProtectedRoute user={user} authStatus={authStatus} redirectIfComplete>
+                <CompleteProfile onProfileComplete={handleAuthenticated} />
+              </ProtectedRoute>
+            }
+          />
 
-        {/* Workspace — dashboard switcher */}
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute user={user} authStatus={authStatus} requireCompleteProfile>
-              <Workspace />
-            </ProtectedRoute>
-          }
-        />
+          {/* Workspace — dashboard switcher */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute user={user} authStatus={authStatus} requireCompleteProfile>
+                <Workspace />
+              </ProtectedRoute>
+            }
+          />
 
-        {/* Landlord dashboard — accessible to any authenticated user */}
-        <Route
-          path="/landlord/dashboard/*"
-          element={
-            <ProtectedRoute user={user} authStatus={authStatus} requireCompleteProfile>
-              <LandlordLayout />
-            </ProtectedRoute>
-          }
-        />
+          {/* Landlord dashboard — accessible to any authenticated user */}
+          <Route
+            path="/landlord/dashboard/*"
+            element={
+              <ProtectedRoute user={user} authStatus={authStatus} requireCompleteProfile>
+                <LandlordLayout />
+              </ProtectedRoute>
+            }
+          />
 
-        {/* Renter dashboard — accessible to any authenticated user */}
-        <Route
-          path="/renter/dashboard/*"
-          element={
-            <ProtectedRoute user={user} authStatus={authStatus} requireCompleteProfile>
-              <RenterLayout user={user} />
-            </ProtectedRoute>
-          }
-        />
+          {/* Renter dashboard — accessible to any authenticated user */}
+          <Route
+            path="/renter/dashboard/*"
+            element={
+              <ProtectedRoute user={user} authStatus={authStatus} requireCompleteProfile>
+                <RenterLayout user={user} />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route path="/payment-success" element={<PaymentSuccess />} />
-        <Route path="*" element={<Home />} />
-      </Routes>
+          <Route path="/payment-success" element={<PaymentSuccess />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
       </Suspense>
     </BrowserRouter>
   );

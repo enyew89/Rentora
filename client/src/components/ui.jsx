@@ -1,18 +1,23 @@
-// ─── Rentora shared UI primitives ───────────────────────────────────────────
+// ─── Rentora shared UI primitives (Clean Light Design) ───────────────────────────
 
 export function GlassCard({ children, className = "", onClick, accent }) {
   const accentBg = {
-    blue: "border-blue-500/20 bg-blue-500/[0.04]",
-    green: "border-emerald-500/20 bg-emerald-500/[0.04]",
-    amber: "border-amber-500/20 bg-amber-500/[0.04]",
-    red: "border-red-500/20 bg-red-500/[0.04]",
-    purple: "border-purple-500/20 bg-purple-500/[0.04]",
+    blue: "border-sky-200 bg-sky-50/40 hover:border-sky-300",
+    green: "border-emerald-200 bg-emerald-50/40 hover:border-emerald-300",
+    amber: "border-amber-200 bg-amber-50/40 hover:border-amber-300",
+    red: "border-rose-200 bg-rose-50/40 hover:border-rose-300",
+    purple: "border-purple-200 bg-purple-50/40 hover:border-purple-300",
   };
   const accentClass = accent ? (accentBg[accent] || "") : "";
+
   return (
     <div
       onClick={onClick}
-      className={`rounded-2xl border border-white/20 bg-white/[0.05] backdrop-blur-md shadow-xl ${accentClass} ${onClick ? "cursor-pointer hover:bg-white/[0.08] hover:border-white/30 transition-all" : ""} ${className}`}
+      className={`relative rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-200 ${accentClass} ${
+        onClick
+          ? "cursor-pointer hover:bg-slate-50/80 hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
+          : ""
+      } ${className}`}
     >
       {children}
     </div>
@@ -20,75 +25,82 @@ export function GlassCard({ children, className = "", onClick, accent }) {
 }
 
 export function Badge({ status }) {
-  const styles = {
-    Occupied:      "bg-emerald-900/40 text-emerald-300 border border-emerald-500/50",
-    occupied:      "bg-emerald-900/40 text-emerald-300 border border-emerald-500/50",
-    Vacant:        "bg-blue-900/40 text-blue-300 border border-blue-500/50",
-    vacant:        "bg-blue-900/40 text-blue-300 border border-blue-500/50",
-    available:     "bg-blue-900/40 text-blue-300 border border-blue-500/50",
-    Open:          "bg-amber-900/40 text-amber-300 border border-amber-500/50",
-    "In progress": "bg-amber-900/40 text-amber-300 border border-amber-500/50",
-    Done:          "bg-emerald-900/40 text-emerald-300 border border-emerald-500/50",
-    Paid:          "bg-emerald-900/40 text-emerald-300 border border-emerald-500/50",
-    Pending:       "bg-amber-900/40 text-amber-300 border border-amber-500/50",
-    active:        "bg-emerald-900/40 text-emerald-300 border border-emerald-500/50",
-    terminated:    "bg-red-900/40 text-red-300 border border-red-500/50",
-    expired:       "bg-slate-700/40 text-slate-300 border border-slate-500/50",
-    pending:       "bg-amber-900/40 text-amber-300 border border-amber-500/50",
-    accepted:      "bg-emerald-900/40 text-emerald-300 border border-emerald-500/50",
-    declined:      "bg-red-900/40 text-red-300 border border-red-500/50",
-    cancelled:     "bg-slate-700/40 text-slate-300 border border-slate-500/50",
-  };
+  const s = String(status || "").toLowerCase().trim();
+
+  let style = "bg-slate-100 text-slate-700 border-slate-200";
+  let dot = "bg-slate-400";
+
+  if (["occupied", "active", "paid", "done", "accepted", "completed"].includes(s)) {
+    style = "bg-emerald-50 text-emerald-700 border-emerald-200";
+    dot = "bg-emerald-500";
+  } else if (["vacant", "available"].includes(s)) {
+    style = "bg-sky-50 text-sky-700 border-sky-200";
+    dot = "bg-sky-500";
+  } else if (["open", "in progress", "in-progress", "pending"].includes(s)) {
+    style = "bg-amber-50 text-amber-800 border-amber-200";
+    dot = "bg-amber-500";
+  } else if (["terminated", "declined", "rejected", "overdue"].includes(s)) {
+    style = "bg-rose-50 text-rose-700 border-rose-200";
+    dot = "bg-rose-500";
+  } else if (["expired", "cancelled"].includes(s)) {
+    style = "bg-slate-100 text-slate-700 border-slate-200";
+    dot = "bg-slate-400";
+  }
+
   return (
-    <span className={`text-sm px-3 py-1.5 rounded-lg font-semibold ${styles[status] ?? "bg-white/20 text-white/90"}`}>
+    <span className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-medium border ${style} tracking-wide shrink-0 shadow-2xs`}>
+      <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
       {status}
     </span>
   );
 }
 
-export function StatCard({ label, value, sub, color = "text-white" }) {
+export function StatCard({ label, value, sub, color = "text-slate-900" }) {
   return (
-    <GlassCard className="p-5">
-      <p className="text-sm text-white/70 mb-2 font-semibold uppercase tracking-wide">{label}</p>
-      <p className={`text-3xl font-bold ${color}`}>{value}</p>
-      {sub && <p className="text-sm text-white/60 mt-2">{sub}</p>}
+    <GlassCard className="p-4 sm:p-5">
+      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">{label}</p>
+      <p className={`text-2xl sm:text-3xl font-bold tracking-tight ${color}`}>{value}</p>
+      {sub && <p className="text-xs text-slate-500 mt-1.5 font-medium">{sub}</p>}
     </GlassCard>
   );
 }
 
 export function PageHeader({ title, subtitle, action }) {
   return (
-    <div className="flex items-start justify-between mb-8">
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 pb-5 border-b border-slate-200">
       <div>
-        <h1 className="text-3xl font-bold text-white">{title}</h1>
-        {subtitle && <p className="text-base text-white/70 mt-2">{subtitle}</p>}
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">{title}</h1>
+        {subtitle && <p className="text-sm text-slate-500 mt-1">{subtitle}</p>}
       </div>
-      {action}
+      {action && <div className="flex items-center gap-3">{action}</div>}
     </div>
   );
 }
 
 export function EmptyState({ icon, title, description, action }) {
   return (
-    <GlassCard className="p-16 flex flex-col items-center text-center">
-      <div className="text-6xl mb-4">{icon}</div>
-      <p className="text-xl text-white font-semibold mb-3">{title}</p>
-      <p className="text-base text-white/70 mb-8 max-w-sm">{description}</p>
+    <GlassCard className="p-10 sm:p-14 flex flex-col items-center text-center">
+      <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-2xl mb-4 text-slate-700 shadow-inner">
+        {icon}
+      </div>
+      <p className="text-lg font-semibold text-slate-900 mb-1.5">{title}</p>
+      <p className="text-sm text-slate-500 mb-6 max-w-sm leading-relaxed">{description}</p>
       {action}
     </GlassCard>
   );
 }
 
 export function Avatar({ initials, size = "md", color = "blue" }) {
-  const sz = size === "sm" ? "w-9 h-9 text-sm" : "w-11 h-11 text-base";
+  const sz = size === "sm" ? "w-8 h-8 text-xs" : "w-10 h-10 text-sm";
   const colors = {
-    blue: "bg-blue-600/40 text-blue-200 border border-blue-500/60 shadow-lg",
-    green: "bg-emerald-600/40 text-emerald-200 border border-emerald-500/60 shadow-lg",
-    amber: "bg-amber-600/40 text-amber-200 border border-amber-500/60 shadow-lg",
-    purple: "bg-purple-600/40 text-purple-200 border border-purple-500/60 shadow-lg",
+    blue: "bg-sky-50 text-sky-700 border-sky-200",
+    green: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    amber: "bg-amber-50 text-amber-700 border-amber-200",
+    purple: "bg-purple-50 text-purple-700 border-purple-200",
   };
+  const c = colors[color] || colors.blue;
   return (
-    <div className={`${sz} rounded-full ${colors[color] || colors.blue} font-bold flex items-center justify-center flex-shrink-0`}>
+    <div className={`${sz} rounded-xl ${c} border font-bold flex items-center justify-center shrink-0 shadow-2xs`}>
       {initials}
     </div>
   );
@@ -98,9 +110,13 @@ export function BackButton({ onClick, label = "Back" }) {
   return (
     <button
       onClick={onClick}
-      className="flex items-center gap-1.5 text-base text-white/80 hover:text-white active:scale-95 transition-all mb-6 font-medium"
+      type="button"
+      className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition-colors duration-150 mb-6 font-medium group cursor-pointer"
     >
-      <span>←</span> {label}
+      <span className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center group-hover:bg-slate-50 group-hover:border-slate-300 transition-all shadow-2xs">
+        ←
+      </span>
+      {label}
     </button>
   );
 }
@@ -110,7 +126,7 @@ export function PrimaryButton({ children, onClick, type = "button", className = 
     <button
       type={type}
       onClick={onClick}
-      className={`bg-white hover:bg-cyan-100 active:scale-95 transition-all text-black text-base font-bold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl ${className}`}
+      className={`inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] transition-all duration-150 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm hover:shadow disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${className}`}
     >
       {children}
     </button>
@@ -121,7 +137,8 @@ export function GhostButton({ children, onClick, className = "" }) {
   return (
     <button
       onClick={onClick}
-      className={`border border-white/35 hover:border-white/50 hover:bg-white/[0.1] active:scale-95 transition-all text-white/90 hover:text-white text-base font-semibold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl ${className}`}
+      type="button"
+      className={`inline-flex items-center justify-center gap-2 border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 active:scale-[0.98] transition-all duration-150 text-slate-700 hover:text-slate-900 text-sm font-medium px-5 py-2.5 rounded-xl shadow-2xs disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${className}`}
     >
       {children}
     </button>
@@ -130,11 +147,11 @@ export function GhostButton({ children, onClick, className = "" }) {
 
 export function Input({ label, id, ...props }) {
   return (
-    <div>
-      {label && <label htmlFor={id} className="block text-sm text-white/90 mb-2.5 font-semibold">{label}</label>}
+    <div className="space-y-1.5">
+      {label && <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-wider text-slate-600">{label}</label>}
       <input
         id={id}
-        className="w-full bg-white/[0.08] border border-white/40 rounded-lg px-4 py-3 text-base text-white placeholder-white/60 focus:outline-none focus:border-white/60 focus:bg-white/[0.12] focus:shadow-lg transition-all shadow-sm"
+        className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20 transition-all shadow-2xs"
         {...props}
       />
     </div>
@@ -143,12 +160,11 @@ export function Input({ label, id, ...props }) {
 
 export function Select({ label, id, children, ...props }) {
   return (
-    <div>
-      {label && <label htmlFor={id} className="block text-sm text-white/90 mb-2.5 font-semibold">{label}</label>}
+    <div className="space-y-1.5">
+      {label && <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-wider text-slate-600">{label}</label>}
       <select
         id={id}
-        className="w-full bg-white/[0.08] border border-white/40 rounded-lg px-4 py-3 text-base text-white focus:outline-none focus:border-white/60 focus:bg-white/[0.12] focus:shadow-lg transition-all appearance-none shadow-sm"
-        style={{ backgroundColor: "rgba(255,255,255,0.08)" }}
+        className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20 transition-all shadow-2xs cursor-pointer"
         {...props}
       >
         {children}
@@ -159,12 +175,12 @@ export function Select({ label, id, children, ...props }) {
 
 export function Textarea({ label, id, ...props }) {
   return (
-    <div>
-      {label && <label htmlFor={id} className="block text-sm text-white/90 mb-2.5 font-semibold">{label}</label>}
+    <div className="space-y-1.5">
+      {label && <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-wider text-slate-600">{label}</label>}
       <textarea
         id={id}
         rows={3}
-        className="w-full bg-white/[0.08] border border-white/40 rounded-lg px-4 py-3 text-base text-white placeholder-white/60 focus:outline-none focus:border-white/60 focus:bg-white/[0.12] focus:shadow-lg transition-all resize-none shadow-sm"
+        className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20 transition-all resize-none shadow-2xs"
         {...props}
       />
     </div>

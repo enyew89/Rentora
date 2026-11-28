@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
+import { Mail, MessageSquare, Copy, Check, Home } from "lucide-react";
 import { GlassCard, PageHeader } from "../../components/ui";
 
 function Row({ label, value }) {
   return (
-    <div className="flex justify-between items-center py-2.5 border-b border-white/5 last:border-0">
-      <span className="text-base text-white/60">{label}</span>
-      <span className="text-base text-white font-medium">{value}</span>
+    <div className="flex justify-between items-center py-2.5 border-b border-slate-100 last:border-0 text-sm">
+      <span className="text-slate-500">{label}</span>
+      <span className="text-slate-900 font-medium">{value}</span>
     </div>
   );
 }
@@ -39,25 +40,25 @@ export default function MyHome() {
     fetchLease();
   }, []);
 
-  if (loading) return <div className="text-base text-white/60">Loading...</div>;
+  if (loading) return <div className="text-sm text-slate-500">Loading...</div>;
 
   if (error || !lease) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-6">
         <PageHeader title="My Home" subtitle="Your rental details" />
         {error ? (
-          <div className="text-base text-red-400">{error}</div>
+          <div className="text-sm text-rose-600">{error}</div>
         ) : (
-          <GlassCard className="p-8 flex flex-col items-center text-center">
-            <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center mb-4 text-2xl">
-              🏠
+          <GlassCard className="p-10 flex flex-col items-center text-center">
+            <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center mb-4 text-slate-700 shadow-inner">
+              <Home size={26} />
             </div>
-            <p className="text-lg font-semibold text-white mb-2">No rental yet</p>
-            <p className="text-base text-white/50 max-w-sm leading-relaxed">
+            <p className="text-lg font-bold text-slate-900 mb-2">No rental yet</p>
+            <p className="text-sm text-slate-500 max-w-sm leading-relaxed">
               You don’t have an active lease. Once a landlord invites you to a unit and you accept, your rental details will appear here.
             </p>
-            <p className="text-sm text-white/40 mt-4">
-              Check your <span className="text-blue-400 font-medium">Invitations</span> tab to see if you have any pending offers.
+            <p className="text-xs text-slate-400 mt-4">
+              Check your <span className="text-indigo-600 font-medium">Invitations</span> tab to see if you have any pending offers.
             </p>
           </GlassCard>
         )}
@@ -78,14 +79,14 @@ export default function MyHome() {
     : "—";
 
   return (
-    <div className="space-y-5 max-w-lg">
+    <div className="space-y-6 max-w-xl">
       <PageHeader
         title="My Home"
         subtitle={property ? `${property.name} · ${property.address}` : "Your rental"}
       />
 
       {/* Property & unit details */}
-      <GlassCard className="p-4">
+      <GlassCard className="p-5">
         <Row label="Property" value={property?.name ?? "—"} />
         <Row label="Unit" value={unit?.unitNumber ?? "—"} />
         <Row label="Address" value={property?.address ?? "—"} />
@@ -102,14 +103,14 @@ export default function MyHome() {
 
       {/* Lease details */}
       <div>
-        <p className="text-base font-semibold text-white/80 mb-2">Lease</p>
-        <GlassCard className="p-4">
+        <p className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5 px-1">Lease</p>
+        <GlassCard className="p-5">
           <Row label="Monthly Rent" value={`${Number(lease.monthlyRent).toLocaleString()} ETB`} />
           <Row label="Lease Start" value={leaseStart} />
           <Row
             label="Status"
             value={
-              <span className="text-neutral-300 font-medium capitalize">
+              <span className="text-emerald-700 font-semibold capitalize">
                 {lease.status ?? "Active"}
               </span>
             }
@@ -120,31 +121,31 @@ export default function MyHome() {
       {/* Landlord contact */}
       {landlord && (
         <div>
-          <p className="text-base font-semibold text-white/80 mb-2">Your Landlord</p>
-          <GlassCard className="p-4">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-white/8 flex items-center justify-center text-sm font-semibold text-white">
+          <p className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5 px-1">Your Landlord</p>
+          <GlassCard className="p-5">
+            <div className="flex items-center gap-3.5 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-sm font-bold text-slate-800">
                 {(landlord.firstName?.[0] ?? "") + (landlord.lastName?.[0] ?? "")}
               </div>
               <div>
-                <p className="text-sm font-medium text-white">
+                <p className="text-sm font-semibold text-slate-900">
                   {[landlord.firstName, landlord.lastName].filter(Boolean).join(" ") || "Landlord"}
                 </p>
-                <p className="text-sm text-white/50">
+                <p className="text-xs text-slate-500 mt-0.5">
                   {landlord.username || landlord.email || ""}
                 </p>
               </div>
             </div>
 
-            <div className="flex gap-2">
+            <div className="flex gap-2.5 pt-2 border-t border-slate-100">
               {(landlord.username || landlord.email) && (
                 <a
                   href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(landlord.username || landlord.email)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 text-center text-sm py-2 px-3 rounded-xl border border-white/8 text-white/60 hover:text-white hover:bg-white/5 transition-all"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 text-center text-xs font-medium py-2 px-3 rounded-xl border border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-all bg-white shadow-2xs"
                 >
-                  ✉ Email
+                  <Mail size={13} /> Email
                 </a>
               )}
               {landlord.phoneNumber && (
@@ -152,18 +153,19 @@ export default function MyHome() {
                   href={`https://wa.me/${landlord.phoneNumber.replace(/[^0-9]/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 text-center text-sm py-2 px-3 rounded-xl border border-white/8 text-white/60 hover:text-white hover:bg-white/5 transition-all"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 text-center text-xs font-medium py-2 px-3 rounded-xl border border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-all bg-white shadow-2xs"
                 >
-                  💬 WhatsApp
+                  <MessageSquare size={13} /> WhatsApp
                 </a>
               )}
               {landlord.phoneNumber && (
                 <button
                   onClick={() => copyPhone(landlord.phoneNumber)}
-                  className="flex-1 text-center text-sm py-2 px-3 rounded-xl border border-white/8 transition-all "
-                  style={{ color: copied ? "#4ade80" : undefined }}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 text-center text-xs font-medium py-2 px-3 rounded-xl border border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-all cursor-pointer bg-white shadow-2xs"
+                  style={{ color: copied ? "#059669" : undefined }}
                 >
-                  {copied ? "✓ Copied" : "📋 Copy"}
+                  {copied ? <Check size={13} /> : <Copy size={13} />}
+                  {copied ? "Copied" : "Copy"}
                 </button>
               )}
             </div>

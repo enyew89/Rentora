@@ -1,23 +1,46 @@
-import { useState } from "react";
-import Dashboard from "./Dashboard";
-import Properties from "./Properties";
-import AddProperty from "./AddProperty";
-import PropertyDetail from "./PropertyDetail";
-import AddUnit from "./AddUnit";
-import UnitDetail from "./UnitDetail";
-import Renters from "./Renters";
-import Payments from "./Payments";
-import Maintenance from "./Maintenance";
-import Profile from "../../components/Profile";
-import EditUnit from "./EditUnit";
-import EditProperty from "./EditProperty";
+import { useState, lazy, Suspense } from "react";
+import {
+  LayoutDashboard,
+  Building2,
+  Users,
+  CreditCard,
+  Wrench,
+  User,
+  ArrowLeftRight,
+  LogOut,
+  Menu,
+  X,
+} from "lucide-react";
+
+// Code-split all landlord subpages so only the active view's chunk is loaded
+const Dashboard = lazy(() => import("./Dashboard"));
+const Properties = lazy(() => import("./Properties"));
+const AddProperty = lazy(() => import("./AddProperty"));
+const PropertyDetail = lazy(() => import("./PropertyDetail"));
+const AddUnit = lazy(() => import("./AddUnit"));
+const UnitDetail = lazy(() => import("./UnitDetail"));
+const Renters = lazy(() => import("./Renters"));
+const Payments = lazy(() => import("./Payments"));
+const Maintenance = lazy(() => import("./Maintenance"));
+const Profile = lazy(() => import("../../components/Profile"));
+const EditUnit = lazy(() => import("./EditUnit"));
+const EditProperty = lazy(() => import("./EditProperty"));
+
+function SubpageSpinner() {
+  return (
+    <div className="py-20 flex flex-col items-center justify-center gap-3">
+      <div className="w-6 h-6 border-2 border-slate-300 border-t-slate-800 rounded-full animate-spin" />
+      <p className="text-xs text-slate-400 font-medium">Loading view...</p>
+    </div>
+  );
+}
 
 const NAV = [
-  { id: "dashboard", label: "Dashboard", icon: "⊞" },
-  { id: "properties", label: "Properties", icon: "🏢" },
-  { id: "renters", label: "Renters", icon: "👥" },
-  { id: "payments", label: "Payments", icon: "💳" },
-  { id: "maintenance", label: "Maintenance", icon: "🔧" },
+  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { id: "properties", label: "Properties", icon: Building2 },
+  { id: "renters", label: "Renters", icon: Users },
+  { id: "payments", label: "Payments", icon: CreditCard },
+  { id: "maintenance", label: "Maintenance", icon: Wrench },
 ];
 
 function renderPage(route, navigate) {
@@ -60,145 +83,186 @@ export default function LandlordLayout() {
   function navigate(name, params = {}) {
     setRoute({ name, params });
     setMobileOpen(false);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function handleLogout() {
+    try {
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+      window.location.href = "/login";
+    } catch (err) {
+      console.error("Logout error:", err);
+    }
   }
 
   const activeTab = ACTIVE_TAB[route.name] ?? "dashboard";
 
   return (
-    <div className="min-h-screen bg-transparent text-white flex">
-      <div className="pointer-events-none fixed top-[-150px] left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-white/[0.03] rounded-full blur-[120px]" />
-
-      {/* Sidebar (desktop) */}
-      <aside className="hidden md:flex flex-col w-56 shrink-0 border-r border-white/5 bg-white/2 backdrop-blur-sm fixed left-0 top-0 h-full z-20 p-4">
-        <div className="mb-8 px-2 pt-2">
-          <span className="text-lg font-semibold tracking-tight text-white">Rentora</span>
-          <span className="text-neutral-400 text-lg">.</span>
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col md:flex-row antialiased">
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:flex flex-col w-64 border-r border-slate-200 bg-white fixed inset-y-0 left-0 z-30 shadow-sm">
+        {/* Brand */}
+        <div className="flex items-center gap-3 px-6 h-18 border-b border-slate-100">
+          <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+            R
+          </div>
+          <div className="flex flex-col">
+            <span className="text-sm font-bold tracking-tight text-slate-900">Rentora</span>
+            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Landlord</span>
+          </div>
         </div>
 
-        <nav className="space-y-1 flex-1">
-          {NAV.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => navigate(item.id)}
-              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-all ${
-                activeTab === item.id
-                  ? "bg-white/8 text-white font-medium"
-                  : "text-white/60 hover:text-white hover:bg-white/[0.06]"
-              }`}
-            >
-              <span className="text-base">{item.icon}</span>
-              {item.label}
-            </button>
-          ))}
+        {/* Nav Items */}
+        <nav className="flex-1 px-3 py-6 space-y-1">
+          {NAV.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => navigate(item.id)}
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                  isActive
+                    ? "bg-slate-900 text-white shadow-sm font-semibold"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                }`}
+              >
+                <Icon size={18} className={isActive ? "text-white" : "text-slate-400"} />
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
 
-        
-        {/* Account actions */}
-        <div className="space-y-1 mb-2">
+        {/* Bottom Section */}
+        <div className="p-3 border-t border-slate-100 space-y-1">
+          <button
+            onClick={() => (window.location.href = "/dashboard")}
+            className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer"
+          >
+            <ArrowLeftRight size={15} className="text-slate-400" />
+            Switch Workspace
+          </button>
           <button
             onClick={() => navigate("settings")}
-            className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-all ${
+            className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${
               activeTab === "settings"
-                ? "bg-white/8 text-white font-medium"
-                : "text-white/60 hover:text-white hover:bg-white/[0.06]"
+                ? "bg-slate-900 text-white shadow-sm font-semibold"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
-            <span className="text-base">👤</span> Profile
+            <User size={15} className={activeTab === "settings" ? "text-white" : "text-slate-400"} />
+            Profile & Account
           </button>
           <button
-            onClick={() => window.location.href = "/renter/dashboard"}
-            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-white/50 hover:text-white/80 hover:bg-white/[0.06] transition-all"
+            onClick={handleLogout}
+            className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium text-rose-600 hover:bg-rose-50 transition-all cursor-pointer"
           >
-            <span className="text-base">⟳</span> Switch to Renter
-          </button>
-          <button
-            onClick={() => {
-              fetch("/api/auth/logout", { method: "POST", credentials: "include" }).then(() => {
-                window.location.href = "/login";
-              });
-            }}
-            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-red-400/80 hover:text-red-400 hover:bg-red-500/10 transition-all"
-          >
-            <span className="text-base">🚪</span> Log out
+            <LogOut size={15} />
+            Log out
           </button>
         </div>
       </aside>
 
-      {/* Mobile top bar */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 border-b border-white/5 bg-[#0a0a0f]/90 backdrop-blur-md">
-        <span className="text-base font-semibold text-white">Rentora<span className="text-neutral-400">.</span></span>
-        <button onClick={() => setMobileOpen(!mobileOpen)} className="text-white/60 hover:text-white transition-colors p-1">
-          {mobileOpen ? "✕" : "☰"}
+      {/* Mobile Header */}
+      <div className="md:hidden flex items-center justify-between px-4 h-16 border-b border-slate-200 bg-white/80 backdrop-blur-md fixed top-0 inset-x-0 z-30">
+        <div className="flex items-center gap-2">
+          <div className="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs">
+            R
+          </div>
+          <span className="text-sm font-bold text-slate-900">Rentora</span>
+          <span className="text-[10px] text-slate-400 uppercase font-semibold">Landlord</span>
+        </div>
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="p-2 rounded-xl hover:bg-slate-100 text-slate-600"
+        >
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* Mobile menu overlay */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden fixed inset-0 z-20 bg-[#0a0a0f]/95 backdrop-blur-md flex flex-col pt-16 px-4">
-          <nav className="space-y-1 mt-4">
-            {NAV.map((item) => (
+        <div className="md:hidden fixed inset-0 z-20 bg-slate-900/20 backdrop-blur-sm" onClick={() => setMobileOpen(false)}>
+          <div
+            className="absolute top-16 right-0 w-64 bg-white border-b border-l border-slate-200 p-4 space-y-1 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {NAV.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => navigate(item.id)}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                    isActive
+                      ? "bg-slate-900 text-white font-semibold"
+                      : "text-slate-600 hover:bg-slate-100"
+                  }`}
+                >
+                  <Icon size={18} />
+                  {item.label}
+                </button>
+              );
+            })}
+            <div className="border-t border-slate-100 pt-2 mt-2 space-y-1">
               <button
-                key={item.id}
-                onClick={() => navigate(item.id)}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all ${
-                  activeTab === item.id ? "bg-white/8 text-white font-medium" : "text-white/60"
-                }`}
+                onClick={() => (window.location.href = "/dashboard")}
+                className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100"
               >
-                <span className="text-lg">{item.icon}</span>
-                {item.label}
+                <ArrowLeftRight size={15} />
+                Switch Workspace
               </button>
-            ))}
-            {/* Mobile account actions */}
-            <div className="space-y-1 mt-4 pt-4 border-t border-white/5">
               <button
                 onClick={() => navigate("settings")}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-white/60 hover:text-white"
+                className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100"
               >
-                <span className="text-lg">👤</span> Profile
+                <User size={15} />
+                Profile & Account
               </button>
               <button
-                onClick={() => window.location.href = "/renter/dashboard"}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-white/50 hover:text-white/80"
+                onClick={handleLogout}
+                className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium text-rose-600 hover:bg-rose-50"
               >
-                <span className="text-lg">⟳</span> Switch to Renter
-              </button>
-              <button
-                onClick={() => {
-                  fetch("/api/auth/logout", { method: "POST", credentials: "include" }).then(() => {
-                    window.location.href = "/login";
-                  });
-                }}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-red-400/80 hover:text-red-400"
-              >
-                <span className="text-lg">🚪</span> Log out
+                <LogOut size={15} />
+                Log out
               </button>
             </div>
-          </nav>
+          </div>
         </div>
       )}
 
       {/* Main content */}
-      <main className="flex-1 md:ml-56 min-h-screen">
-        <div className="max-w-3xl mx-auto px-4 py-8 pt-20 md:pt-8">
-          {renderPage(route, navigate)}
+      <main className="flex-1 md:ml-64 min-h-screen">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pt-20 md:pt-8">
+          <Suspense fallback={<SubpageSpinner />}>
+            {renderPage(route, navigate)}
+          </Suspense>
         </div>
       </main>
 
       {/* Mobile bottom nav */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-20 flex border-t border-white/5 bg-[#0a0a0f]/90 backdrop-blur-md">
-        {NAV.map((item) => (
-          <button
-            key={item.id}
-            onClick={() => navigate(item.id)}
-            className={`flex-1 flex flex-col items-center gap-0.5 py-2.5 text-xs transition-all ${
-              activeTab === item.id ? "text-white" : "text-white/50"
-            }`}
-          >
-            <span className="text-base">{item.icon}</span>
-            {item.label}
-          </button>
-        ))}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-20 flex border-t border-slate-200 bg-white/90 backdrop-blur-md">
+        {NAV.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => navigate(item.id)}
+              className={`flex-1 flex flex-col items-center gap-1 py-2.5 text-[11px] transition-all cursor-pointer ${
+                isActive ? "text-slate-900 font-semibold" : "text-slate-400"
+              }`}
+            >
+              <Icon size={17} />
+              {item.label}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

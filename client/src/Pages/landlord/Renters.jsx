@@ -20,15 +20,15 @@ function renterName(r) {
 
 function SkeletonRow() {
   return (
-    <div className="flex items-center justify-between px-4 py-3.5 animate-pulse">
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-white/5" />
+    <div className="flex items-center justify-between px-5 py-4 animate-pulse">
+      <div className="flex items-center gap-3.5">
+        <div className="w-10 h-10 rounded-xl bg-slate-100" />
         <div>
-          <div className="h-3.5 bg-white/5 rounded w-32 mb-1.5" />
-          <div className="h-3 bg-white/5 rounded w-44" />
+          <div className="h-3.5 bg-slate-200 rounded w-32 mb-2" />
+          <div className="h-3 bg-slate-100 rounded w-44" />
         </div>
       </div>
-      <div className="h-5 bg-white/5 rounded-full w-14" />
+      <div className="h-5 bg-slate-100 rounded-full w-16" />
     </div>
   );
 }
@@ -57,7 +57,7 @@ export default function Renters({ navigate }) {
   }, []);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="My Renters"
         subtitle={
@@ -68,17 +68,17 @@ export default function Renters({ navigate }) {
       />
 
       {error ? (
-        <GlassCard className="p-6 text-center border-neutral-500/20">
-          <p className="text-neutral-400 text-sm">Failed to load renters.</p>
+        <GlassCard className="p-8 text-center border-rose-200">
+          <p className="text-rose-600 text-sm">Failed to load renters.</p>
           <button
             onClick={() => window.location.reload()}
-            className="text-sm text-white/50 hover:text-white mt-2 transition-colors"
+            className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 mt-2 transition-colors cursor-pointer"
           >
             Try again
           </button>
         </GlassCard>
       ) : loading ? (
-        <GlassCard className="divide-y divide-white/5 overflow-hidden">
+        <GlassCard className="divide-y divide-slate-100 overflow-hidden">
           {[...Array(4)].map((_, i) => (
             <SkeletonRow key={i} />
           ))}
@@ -90,11 +90,11 @@ export default function Renters({ navigate }) {
           description="Renters appear here once they accept a unit invitation."
         />
       ) : (
-        <GlassCard className="divide-y divide-white/5 overflow-hidden">
+        <GlassCard className="divide-y divide-slate-100 overflow-hidden">
           {renters.map((r) => (
             <div
               key={r._id}
-              className="flex items-center justify-between px-4 py-3.5 hover:bg-white/5 transition-colors cursor-pointer group"
+              className="flex items-center justify-between px-5 py-4 hover:bg-slate-50/70 transition-colors cursor-pointer group"
               onClick={() =>
                 navigate("unit-detail", {
                   propertyId: r.unit?.property?._id,
@@ -102,13 +102,13 @@ export default function Renters({ navigate }) {
                 })
               }
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
                 <Avatar initials={initials(r)} />
                 <div>
-                  <p className="text-sm font-medium text-white group-hover:text-neutral-300 transition-colors">
+                  <p className="text-sm font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
                     {renterName(r)}
                   </p>
-                  <p className="text-sm text-white/50">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     {r.unit?.property?.name ?? "—"} · Unit{" "}
                     {r.unit?.unitNumber ?? "—"}
                   </p>
@@ -117,7 +117,7 @@ export default function Renters({ navigate }) {
 
               <div className="flex items-center gap-4">
                 <div className="text-right hidden sm:block">
-                  <p className="text-base text-white/70">
+                  <p className="text-xs font-semibold text-slate-900">
                     {(
                       r.unit?.rentAmount ??
                       r.lease?.monthlyRent ??
@@ -125,7 +125,7 @@ export default function Renters({ navigate }) {
                     ).toLocaleString()}{" "}
                     ETB
                   </p>
-                  <p className="text-sm text-white/50">per month</p>
+                  <p className="text-[11px] text-slate-400">per month</p>
                 </div>
                 <Badge status={r.lastPayment?.status ?? "pending"} />
               </div>

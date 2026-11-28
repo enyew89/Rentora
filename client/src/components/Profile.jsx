@@ -135,20 +135,20 @@ export default function Profile({ user: userProp }) {
     }
   }
 
-  const email = user?.username || user?.email || "\u2014";
+  const email = user?.username || user?.email || "—";
 
   return (
-    <div className="space-y-6 max-w-lg">
+    <div className="space-y-6 max-w-xl">
       <PageHeader title="Profile" subtitle="Manage your account details." />
 
       {/* ── Profile info ─────────────────────────────────────────── */}
       <div>
-        <div className="flex items-center justify-between mb-2">
-          <p className="text-base font-semibold text-white">My Profile</p>
+        <div className="flex items-center justify-between mb-3 px-1">
+          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">My Profile</p>
           {!editing && (
             <button
               onClick={() => { setEditing(true); setMsg(""); setError(""); }}
-              className="text-sm font-medium text-blue-400 hover:text-blue-300 bg-blue-500/10 hover:bg-blue-500/15 px-3 py-1.5 rounded-lg transition-all"
+              className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
             >
               Edit
             </button>
@@ -156,25 +156,25 @@ export default function Profile({ user: userProp }) {
         </div>
 
         {msg && (
-          <div className="mb-3 p-3 rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-base text-emerald-400">{msg}</div>
+          <div className="mb-3.5 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-xs font-medium text-emerald-800">{msg}</div>
         )}
         {error && (
-          <div className="mb-3 p-3 rounded-lg border border-red-500/25 bg-red-500/10 text-base text-red-400">{error}</div>
+          <div className="mb-3.5 p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-xs font-medium text-rose-700">{error}</div>
         )}
 
-        <GlassCard className="p-5">
+        <GlassCard className="p-6">
           {editing ? (
             <form onSubmit={handleSaveProfile} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3.5">
                 <Input label="First name" id="firstName" value={form.firstName} onChange={setField("firstName")} />
                 <Input label="Last name" id="lastName" value={form.lastName} onChange={setField("lastName")} />
               </div>
               <Input label="Phone number" id="phoneNumber" type="tel" value={form.phoneNumber} onChange={setField("phoneNumber")} />
               <div>
-                <p className="text-sm text-white/50 mb-2 font-medium">Email</p>
-                <p className="text-base text-white/70">{email}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Email</p>
+                <p className="text-sm text-slate-700 font-medium">{email}</p>
               </div>
-              <div className="flex gap-3 pt-1">
+              <div className="flex gap-3 pt-2">
                 <GhostButton type="button" onClick={() => setEditing(false)}>Cancel</GhostButton>
                 <PrimaryButton type="submit" className="flex-1" disabled={saving}>
                   {saving ? "Saving..." : "Save changes"}
@@ -182,16 +182,16 @@ export default function Profile({ user: userProp }) {
               </div>
             </form>
           ) : (
-            <div>
+            <div className="divide-y divide-slate-100">
               {[
-                ["First name", form.firstName || "\u2014"],
-                ["Last name", form.lastName || "\u2014"],
+                ["First name", form.firstName || "—"],
+                ["Last name", form.lastName || "—"],
                 ["Email", email],
-                ["Phone", form.phoneNumber || "\u2014"],
+                ["Phone", form.phoneNumber || "—"],
               ].map(([label, value]) => (
-                <div key={label} className="flex justify-between items-center py-2.5 border-b border-white/5 last:border-0">
-                  <span className="text-base text-white/50">{label}</span>
-                  <span className="text-base text-white font-medium">{value}</span>
+                <div key={label} className="flex justify-between items-center py-3 first:pt-0 last:pb-0 text-sm">
+                  <span className="text-slate-500">{label}</span>
+                  <span className="text-slate-900 font-medium">{value}</span>
                 </div>
               ))}
             </div>
@@ -201,12 +201,12 @@ export default function Profile({ user: userProp }) {
 
       {/* ── Security ─────────────────────────────────────────────── */}
       <div>
-        <div className="flex items-center justify-between mb-2">
-          <p className="text-base font-semibold text-white">Security</p>
+        <div className="flex items-center justify-between mb-3 px-1">
+          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Security</p>
           {!changingPw && (
             <button
               onClick={() => { setChangingPw(true); setPwMsg(""); setPwError(""); }}
-              className="text-sm font-medium text-blue-400 hover:text-blue-300 bg-blue-500/10 hover:bg-blue-500/15 px-3 py-1.5 rounded-lg transition-all"
+              className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
             >
               {hasPassword ? "Change password" : "Set password"}
             </button>
@@ -214,13 +214,13 @@ export default function Profile({ user: userProp }) {
         </div>
 
         {pwMsg && (
-          <div className="mb-3 p-3 rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-base text-emerald-400">{pwMsg}</div>
+          <div className="mb-3.5 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-xs font-medium text-emerald-800">{pwMsg}</div>
         )}
         {pwError && (
-          <div className="mb-3 p-3 rounded-lg border border-red-500/25 bg-red-500/10 text-base text-red-400">{pwError}</div>
+          <div className="mb-3.5 p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-xs font-medium text-rose-700">{pwError}</div>
         )}
 
-        <GlassCard className="p-5">
+        <GlassCard className="p-6">
           {changingPw ? (
             <form onSubmit={handleChangePassword} className="space-y-4">
               {hasPassword && (
@@ -228,7 +228,7 @@ export default function Profile({ user: userProp }) {
               )}
               <Input label="New password" id="newPassword" type="password" placeholder="At least 8 characters" value={pwForm.newPassword} onChange={setPwField("newPassword")} />
               <Input label="Confirm new password" id="confirmPassword" type="password" value={pwForm.confirmPassword} onChange={setPwField("confirmPassword")} />
-              <div className="flex gap-3 pt-1">
+              <div className="flex gap-3 pt-2">
                 <GhostButton type="button" onClick={() => setChangingPw(false)}>Cancel</GhostButton>
                 <PrimaryButton type="submit" className="flex-1" disabled={savingPw}>
                   {savingPw ? "Saving..." : hasPassword ? "Update password" : "Set password"}
@@ -236,9 +236,9 @@ export default function Profile({ user: userProp }) {
               </div>
             </form>
           ) : (
-            <div className="flex justify-between items-center">
-              <span className="text-base text-white/50">Password</span>
-              <span className="text-base text-white/50 tracking-widest">{"\u2022".repeat(8)}</span>
+            <div className="flex justify-between items-center text-sm">
+              <span className="text-slate-500">Password</span>
+              <span className="text-slate-400 tracking-widest">••••••••</span>
             </div>
           )}
         </GlassCard>
@@ -246,15 +246,15 @@ export default function Profile({ user: userProp }) {
 
       {/* ── Logout ───────────────────────────────────────────────── */}
       <div>
-        <GlassCard className="p-5" accent="red">
-          <div className="flex items-center justify-between">
+        <GlassCard className="p-6" accent="red">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <p className="text-base font-semibold text-white">Log out</p>
-              <p className="text-sm text-white/50 mt-1">Sign out of your Rentora account.</p>
+              <p className="text-base font-bold text-slate-900">Log out</p>
+              <p className="text-xs text-slate-500 mt-0.5">Sign out of your Rentora account.</p>
             </div>
             <button
               onClick={handleLogout}
-              className="bg-red-500/90 hover:bg-red-500 text-white text-base font-bold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 text-xs font-semibold transition-all shadow-sm cursor-pointer"
             >
               Log out
             </button>

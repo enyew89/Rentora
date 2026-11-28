@@ -85,19 +85,19 @@ export default function NewMaintenanceRequest({ navigate }) {
       />
 
       {success && (
-        <div className="mb-4 p-4 rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-base text-emerald-400 flex items-center gap-2">
+        <div className="mb-4 p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-base text-emerald-800 flex items-center gap-2">
           <span className="text-lg">✓</span>
           Request submitted successfully. Your landlord has been notified.
         </div>
       )}
 
       {error && (
-        <div className="mb-4 p-3 rounded-lg border border-red-500/25 bg-red-500/10 text-base text-red-400">
+        <div className="mb-4 p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-base text-rose-700">
           {error}
         </div>
       )}
 
-      <GlassCard className="p-5">
+      <GlassCard className="p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
           {leases.length > 1 && (
             <Select
@@ -116,14 +116,14 @@ export default function NewMaintenanceRequest({ navigate }) {
           )}
           {leases.length === 1 && leases[0] && (
             <div>
-              <p className="text-sm text-white/50 mb-1.5">Unit</p>
-              <p className="text-base text-white/70">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Unit</p>
+              <p className="text-base text-slate-800 font-medium">
                 {leases[0].unit?.property?.name ? `${leases[0].unit.property.name} — ` : ""}Unit {leases[0].unit?.unitNumber ?? "?"}
               </p>
             </div>
           )}
           {loadingLeases && (
-            <p className="text-sm text-white/40">Loading your rentals...</p>
+            <p className="text-sm text-slate-400">Loading your rentals...</p>
           )}
           <Input
             label="Title"

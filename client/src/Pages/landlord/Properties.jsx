@@ -4,11 +4,9 @@ import {
   EmptyState,
   PageHeader,
   PrimaryButton,
-  Badge,
 } from "../../components/ui";
 
-const BASE_URL =
-  import.meta.env.VITE_API_URL || "/api";
+const BASE_URL = import.meta.env.VITE_API_URL || "/api";
 
 async function apiFetch(endpoint) {
   const response = await fetch(`${BASE_URL}${endpoint}`, {
@@ -27,71 +25,60 @@ async function apiFetch(endpoint) {
   return data;
 }
 
-// A unit's `property` field might be a raw ID or a populated object,
-// depending on the endpoint - handle both.
 function getPropertyId(unit) {
   return unit.property?._id || unit.property;
 }
 
 function PropertyCard({ property, totalUnits, occupiedUnits, onClick }) {
   const vacantUnits = totalUnits - occupiedUnits;
-
-  const occupancyPct =
-    totalUnits > 0
-      ? Math.round((occupiedUnits / totalUnits) * 100)
-      : 0;
+  const occupancyPct = totalUnits > 0 ? Math.round((occupiedUnits / totalUnits) * 100) : 0;
 
   return (
     <GlassCard
-      className="p-5 hover:bg-white/8 transition-colors cursor-pointer group"
+      className="p-5 hover:bg-slate-50/70 transition-all cursor-pointer group"
       onClick={onClick}
     >
-      <div className="flex items-start justify-between mb-3">
+      <div className="flex items-start justify-between mb-3.5">
         <div>
-          <h3 className="text-base font-medium text-white group-hover:text-neutral-300 transition-colors">
+          <h3 className="text-base font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
             {property.name}
           </h3>
-
-          <p className="text-base text-white/60 mt-0.5">
+          <p className="text-xs text-slate-500 mt-0.5">
             {property.address || "No address provided"}
           </p>
         </div>
 
-        <span className="text-sm text-white/50 bg-white/5 px-2.5 py-1 rounded-lg border border-white/5">
+        <span className="text-xs font-medium text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full">
           {property.type || "Property"}
         </span>
       </div>
 
       {/* Occupancy bar */}
-      <div className="mb-3">
-        <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+      <div className="mb-3.5">
+        <div className="h-2 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
           <div
-            className="h-full bg-neutral-400/70 rounded-full transition-all"
+            className="h-full bg-slate-900 rounded-full transition-all duration-500"
             style={{ width: `${occupancyPct}%` }}
           />
         </div>
       </div>
 
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3 text-sm">
-          <span className="text-white/50">
+      <div className="flex items-center justify-between text-xs">
+        <div className="flex items-center gap-2.5 font-medium">
+          <span className="text-slate-600">
             {totalUnits} units
           </span>
-
-          <span className="text-white/40">·</span>
-
-          <span className="text-neutral-300">
+          <span className="text-slate-300">·</span>
+          <span className="text-emerald-700 font-semibold">
             {occupiedUnits} occupied
           </span>
-
-          <span className="text-white/40">·</span>
-
-          <span className="text-neutral-400">
+          <span className="text-slate-300">·</span>
+          <span className="text-sky-700 font-semibold">
             {vacantUnits} vacant
           </span>
         </div>
 
-        <span className="text-sm text-neutral-300 group-hover:translate-x-0.5 transition-transform">
+        <span className="text-xs font-semibold text-indigo-600 group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
           View →
         </span>
       </div>
@@ -130,7 +117,7 @@ export default function Properties({ navigate }) {
   }, []);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="My Properties"
         subtitle={`${properties.length} properties`}
@@ -144,7 +131,7 @@ export default function Properties({ navigate }) {
       {/* Loading */}
       {loading && (
         <GlassCard className="p-8 text-center">
-          <p className="text-base text-white/60">
+          <p className="text-sm text-slate-500">
             Loading your properties...
           </p>
         </GlassCard>
@@ -152,14 +139,14 @@ export default function Properties({ navigate }) {
 
       {/* Error */}
       {!loading && error && (
-        <GlassCard className="p-8 text-center">
-          <p className="text-sm text-neutral-400">
+        <GlassCard className="p-8 text-center border-rose-200">
+          <p className="text-sm text-rose-600">
             Failed to load properties: {error}
           </p>
 
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 text-sm text-neutral-400 hover:text-neutral-300"
+            className="mt-4 text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer"
           >
             Try again
           </button>
@@ -184,7 +171,7 @@ export default function Properties({ navigate }) {
 
       {/* Properties */}
       {!loading && !error && properties.length > 0 && (
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {properties.map((property) => {
             const propertyUnits = units.filter(
               (u) => getPropertyId(u) === property._id

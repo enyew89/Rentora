@@ -19,8 +19,9 @@ const renterRoutes = require("./routes/renterRoutes.js");
 const contactRoutes = require("./routes/contactRoutes.js");
 
 const dns = require("node:dns");
-// dns.setDefaultResultOrder("ipv4first");
-dns.setServers(["1.1.1.1", "8.8.8.8"]);
+if (dns.setDefaultResultOrder) {
+  dns.setDefaultResultOrder("ipv4first");
+}
 
 Connect();
 
@@ -38,13 +39,11 @@ app.use(cors({
   credentials: true,
 }));
 
-// Gzip all responses (cuts transfer size ~70%)
-if (process.env.NODE_ENV === "production") {
-  app.use(compression());
-}
+// Gzip compress all responses to reduce network transfer by ~70%
+app.use(compression());
 
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true, limit: "10mb" }));
+app.use(bodyParser.json({ limit: "10mb" }));
 
 app.use(
   session({
@@ -54,6 +53,7 @@ app.use(
     store: new MongoStore({
       mongoUrl: process.env.MONGOOSE_CONNECTION_STRING,
       collectionName: "sessions",
+      touchAfter: 24 * 3600, // Do not rewrite unchanged sessions to MongoDB on every request
     }),
     cookie: {
       httpOnly: true,
